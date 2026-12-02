@@ -1,5 +1,5 @@
 diff --git a/include/openssl/ssl.h.in b/include/openssl/ssl.h.in
-index 90be33cb4f..3b273f79d3 100644
+index 90be33cb4f176..3b273f79d3d99 100644
 --- a/include/openssl/ssl.h.in
 +++ b/include/openssl/ssl.h.in
 @@ -2441,6 +2441,7 @@ __owur int SSL_get_conn_close_info(SSL *ssl,
@@ -11,10 +11,10 @@ index 90be33cb4f..3b273f79d3 100644
  
  #define SSL_VALUE_EVENT_HANDLING_MODE_INHERIT 0
 diff --git a/ssl/quic/quic_channel.c b/ssl/quic/quic_channel.c
-index 2427db85e9..8dc5a49db9 100644
+index c50c98997d5fa..6b5dff56fafe6 100644
 --- a/ssl/quic/quic_channel.c
 +++ b/ssl/quic/quic_channel.c
-@@ -151,7 +151,7 @@ static QLOG *ch_get_qlog_cb(void *arg)
+@@ -149,7 +149,7 @@ static QLOG *ch_get_qlog_cb(void *arg)
   * QUIC Channel Initialization and Teardown
   * ========================================
   */
@@ -23,7 +23,7 @@ index 2427db85e9..8dc5a49db9 100644
  #define DEFAULT_CONN_RXFC_MAX_WND_MUL 20
  
  #define DEFAULT_INIT_STREAM_RXFC_WND (512 * 1024)
-@@ -1928,7 +1928,7 @@ static int ch_generate_transport_params(QUIC_CHANNEL *ch)
+@@ -1926,7 +1926,7 @@ static int ch_generate_transport_params(QUIC_CHANNEL *ch)
          goto err;
  
      if (!ossl_quic_wire_encode_transport_param_int(&wpkt, QUIC_TPARAM_MAX_UDP_PAYLOAD_SIZE,
@@ -32,7 +32,7 @@ index 2427db85e9..8dc5a49db9 100644
          goto err;
  
      if (!ossl_quic_wire_encode_transport_param_int(&wpkt, QUIC_TPARAM_ACTIVE_CONN_ID_LIMIT,
-@@ -1991,7 +1991,7 @@ static int ch_generate_transport_params(QUIC_CHANNEL *ch)
+@@ -1989,7 +1989,7 @@ static int ch_generate_transport_params(QUIC_CHANNEL *ch)
          QLOG_STR("initial_source_connection_id", "");
      }
      QLOG_U64("max_idle_timeout", ch->max_idle_timeout);
@@ -42,12 +42,10 @@ index 2427db85e9..8dc5a49db9 100644
      QLOG_U64("max_ack_delay", ch->tx_max_ack_delay);
      QLOG_U64("initial_max_data", ossl_quic_rxfc_get_cwm(&ch->conn_rxfc));
 diff --git a/ssl/quic/quic_impl.c b/ssl/quic/quic_impl.c
-index 13bb007fa4..dbb02a79f9 100644
+index 26d30fee9cd74..13a19f382427a 100644
 --- a/ssl/quic/quic_impl.c
 +++ b/ssl/quic/quic_impl.c
-@@ -3870,10 +3870,13 @@ QUIC_TAKES_LOCK
- int ossl_quic_set_value_uint(SSL *s, uint32_t class_, uint32_t id,
-     uint64_t value)
+@@ -3892,6 +3892,9 @@ int ossl_quic_set_value_uint(SSL *s, uint32_t class_, uint32_t id,
  {
      QCTX ctx;
  
@@ -57,5 +55,3 @@ index 13bb007fa4..dbb02a79f9 100644
      if (!expect_quic_for_value(s, &ctx, id))
          return 0;
  
-     switch (id) {
-     case SSL_VALUE_QUIC_IDLE_TIMEOUT:

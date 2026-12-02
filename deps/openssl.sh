@@ -3,7 +3,7 @@
 # usage: deps/openssl.sh <workdir> <prefix> [Configure target and options...]
 set -euo pipefail
 
-OPENSSL_VERSION=3.5.9
+OPENSSL_VERSION=3.5.10
 URL=https://github.com/openssl/openssl/releases/download/openssl-$OPENSSL_VERSION/openssl-$OPENSSL_VERSION.tar.gz
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
